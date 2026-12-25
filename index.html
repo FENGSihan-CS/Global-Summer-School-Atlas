@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 2027 summer programs for high school students at leading universities in the United States, United Kingdom, and Hong Kong. Compare eligibility, costs, and application deadlines.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Global 2027 Summer School Atlas</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data/us.js" defer></script>
+  <script src="./data/uk.js" defer></script>
+  <script src="./data/asia-columbia.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner layout-width">
+      <a class="brand" href="#programs" aria-label="Summer Atlas home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>Summer Atlas</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#programs" data-route="programs" aria-current="page">Explore programs</a>
+        <a href="#schools" data-route="schools">Universities</a>
+        <a href="#guide" data-route="guide">Application guide</a>
+      </nav>
+      <a class="saved-nav" href="#saved" data-route="saved">
+        <span class="bookmark-icon" aria-hidden="true"></span>
+        <span>Saved<span class="saved-nav-long"> programs</span></span>
+        <span id="saved-count" class="saved-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="layout-width">
+    <section class="view" data-view="programs" aria-label="Explore summer programs">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-content">
+          <h1 id="hero-heading"><span>Global 2027</span> <em>Summer School Atlas</em></h1>
+          <p class="hero-description">Compare pre-college summer programs at leading universities in the United States, United Kingdom, and Hong Kong.</p>
+          <form class="hero-search" id="search-form" role="search">
+            <label class="sr-only" for="program-search">Search programs</label>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="program-search" type="search" autocomplete="off" placeholder="University, program, or subject">
+            <button type="submit">Search <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+      </section>
+
+      <section class="statistics" aria-label="Catalog at a glance">
+        <div class="stat">
+          <span class="stat-icon stat-universities" aria-hidden="true">▥</span>
+          <div class="stat-copy"><strong id="stat-schools">–</strong><span>Universities in scope</span></div>
+        </div>
+        <div class="stat">
+          <span class="stat-icon stat-programs" aria-hidden="true">▤</span>
+          <div class="stat-copy"><strong id="stat-programs">–</strong><span>Programs listed</span></div>
+        </div>
+        <div class="stat">
+          <span class="stat-icon stat-open" aria-hidden="true">◷</span>
+          <div class="stat-copy"><strong id="stat-open">–</strong><span>Open for applications</span></div>
+        </div>
+      </section>
+
+      <section class="catalog" id="results" aria-labelledby="result-title">
+        <div class="catalog-heading">
+          <h2 id="result-title">Explore programs</h2>
+          <div class="catalog-actions">
+            <div class="region-tabs" id="region-filters" role="group" aria-label="Filter by region">
+              <button type="button" data-region="all" aria-pressed="true">All regions</button>
+              <button type="button" data-region="US" aria-pressed="false">United States</button>
+              <button type="button" data-region="UK" aria-pressed="false">United Kingdom</button>
+              <button type="button" data-region="HK" aria-pressed="false">Hong Kong</button>
+            </div>
+            <button id="sidebar-toggle" class="mobile-filter" type="button" aria-controls="filters-panel" aria-expanded="false">Filters</button>
+          </div>
+        </div>
+        <div class="catalog-layout">
+          <aside class="filters" id="filters-panel" aria-labelledby="filter-title">
+            <div class="filters-heading">
+              <h3 id="filter-title">Filters</h3>
+              <button type="button" id="clear-filters" class="clear-button">Clear all</button>
+            </div>
+            <div class="filter-fields">
+              <label for="subject-filter">Subject</label>
+              <select id="subject-filter"><option value="">All subjects</option></select>
+
+              <label for="grade-filter">Grade level</label>
+              <select id="grade-filter"><option value="">Any grade</option></select>
+
+              <label for="format-filter">Program format</label>
+              <select id="format-filter"><option value="">All formats</option></select>
+
+              <label for="international-filter">International eligibility</label>
+              <select id="international-filter"><option value="">All eligibility</option></select>
+
+              <label for="status-filter">Application status</label>
+              <select id="status-filter"><option value="">All statuses</option></select>
+
+              <label for="budget-filter">Program fee</label>
+              <select id="budget-filter"><option value="">Any fee</option></select>
+            </div>
+          </aside>
+
+          <div class="catalog-results">
+            <div class="results-toolbar">
+              <div class="results-label">
+                <span id="result-count" role="status" aria-live="polite">Loading programs…</span>
+                <button id="school-chip" class="school-chip" type="button" hidden></button>
+              </div>
+              <label class="sort-field" for="sort-by">
+                <span>Sort by</span>
+                <select id="sort-by">
+                  <option value="recommended">Recommended</option>
+                  <option value="deadline">Next deadline</option>
+                  <option value="rank">University rank</option>
+                  <option value="name">Program name</option>
+                  <option value="cost">Program fee</option>
+                </select>
+              </label>
+            </div>
+            <div id="program-grid" class="program-grid"></div>
+            <div class="load-row"><button type="button" id="load-more" class="secondary-button" hidden>Load more programs</button></div>
+            <noscript><p class="empty-state">Turn on JavaScript to browse the program directory.</p></noscript>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view interior-view" data-view="schools" hidden aria-labelledby="schools-title">
+      <header class="page-heading">
+        <h1 id="schools-title">Universities</h1>
+        <p>Browse the 2027 U.S. News National Universities top 30, the UK G5, and Hong Kong’s top three universities in the QS World University Rankings 2027.</p>
+      </header>
+      <div class="directory-tools">
+        <label class="directory-search"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Search universities</span><input type="search" id="school-search" placeholder="Search universities"></label>
+        <div class="region-tabs" id="school-region-tabs" role="group" aria-label="Filter universities by region">
+          <button type="button" data-school-region="all" aria-pressed="true">All regions</button>
+          <button type="button" data-school-region="US" aria-pressed="false">United States</button>
+          <button type="button" data-school-region="UK" aria-pressed="false">United Kingdom</button>
+          <button type="button" data-school-region="HK" aria-pressed="false">Hong Kong</button>
+        </div>
+        <span id="school-result-count" class="directory-count" role="status" aria-live="polite"></span>
+      </div>
+      <div id="school-grid" class="university-grid"></div>
+    </section>
+
+    <section class="view interior-view" data-view="saved" hidden aria-labelledby="saved-title">
+      <header class="page-heading">
+        <h1 id="saved-title">Saved programs</h1>
+        <p>Keep your shortlist in this browser and return to review deadlines and requirements.</p>
+      </header>
+      <div id="saved-grid" class="program-grid saved-grid"></div>
+    </section>
+
+    <section class="view interior-view" data-view="guide" hidden aria-labelledby="guide-title">
+      <header class="page-heading">
+        <h1 id="guide-title">Application guide</h1>
+        <p>From choosing a summer program to submitting your application through the university.</p>
+      </header>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h2>Check your eligibility</h2>
+          <p>Read the program’s grade, age, and international applicant rules. Check whether the program measures your grade and age at application or at the start of the session.</p>
+        </article>
+        <article class="guide-card">
+          <h2>Plan around deadlines</h2>
+          <p>Check the time zone and any deadlines specific to your applicant type. For rolling admissions, courses can fill before the advertised deadline.</p>
+        </article>
+        <article class="guide-card">
+          <h2>Prepare your materials</h2>
+          <p>Check the official checklist for transcripts, essays, recommendations, and English-language requirements. For in-person programs, review the university’s housing and travel guidance.</p>
+        </article>
+        <article class="guide-card">
+          <h2>Submit through the university</h2>
+          <p>Use the official application link to create your account, submit your documents, and pay any fees through the university’s application system.</p>
+        </article>
+      </div>
+      <section class="guide-sources" aria-labelledby="scope-title">
+        <h2 id="scope-title">Coverage and sources</h2>
+        <p>The directory follows the U.S. and Hong Kong rankings below. The UK G5 groups Oxford, Cambridge, Imperial, LSE, and UCL. Each program entry links to official information and shows the date it was checked.</p>
+        <ul>
+          <li><a href="https://www.usnews.com/best-colleges/rankings/national-universities" target="_blank" rel="noopener noreferrer">U.S. News National Universities ↗</a></li>
+          <li><a href="https://www.topuniversities.com/world-university-rankings" target="_blank" rel="noopener noreferrer">QS World University Rankings ↗</a></li>
+        </ul>
+      </section>
+    </section>
+  </main>
+  <span id="site-notice" class="sr-only" role="status" aria-live="polite"></span>
+
+  <footer class="site-footer">
+    <div class="layout-width footer-inner">
+      <a class="brand footer-brand" href="#programs"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Summer Atlas</span></a>
+      <p>2027 summer programs for high school students.</p>
+      <a class="footer-link" href="#guide">Coverage and sources <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+
+  <dialog id="program-dialog" class="program-dialog" aria-labelledby="dialog-title">
+    <button type="button" id="dialog-close" class="dialog-close" aria-label="Close program details">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
