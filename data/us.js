@@ -13,7 +13,7 @@ window.US_SCHOOLS = [
   { id: 'uchicago', name: 'University of Chicago', shortName: 'UChicago', rank: 9, region: 'US', location: 'Chicago, IL', url: 'https://summer.uchicago.edu/pre-college/' },
   { id: 'columbia', name: 'Columbia University', shortName: 'Columbia', rank: 12, region: 'US', location: 'New York, NY', url: 'https://precollege.sps.columbia.edu/' },
   { id: 'dartmouth', name: 'Dartmouth College', shortName: 'Dartmouth', rank: 12, region: 'US', location: 'Hanover, NH', url: 'https://precollegesummer.dartmouth.edu/' },
-  { id: 'carnegie-mellon', name: 'Carnegie Mellon University', shortName: 'Carnegie Mellon', rank: 14, region: 'US', location: 'Pittsburgh, PA', url: 'https://www.cmu.edu/pre-college/' },
+  { id: 'carnegie-mellon', name: 'Carnegie Mellon University', shortName: 'CMU', rank: 14, region: 'US', location: 'Pittsburgh, PA', url: 'https://www.cmu.edu/pre-college/' },
   { id: 'cornell', name: 'Cornell University', shortName: 'Cornell', rank: 14, region: 'US', location: 'Ithaca, NY', url: 'https://sce.cornell.edu/precollege' },
   { id: 'brown', name: 'Brown University', shortName: 'Brown', rank: 16, region: 'US', location: 'Providence, RI', url: 'https://precollege.brown.edu/' },
   { id: 'rice', name: 'Rice University', shortName: 'Rice', rank: 16, region: 'US', location: 'Houston, TX', url: 'https://summer.rice.edu/' },
@@ -31,6 +31,25 @@ window.US_SCHOOLS = [
   { id: 'georgia-tech', name: 'Georgia Institute of Technology', shortName: 'Georgia Tech', rank: 29, region: 'US', location: 'Atlanta, GA', url: 'https://ceismc.gatech.edu/' },
   { id: 'uc-san-diego', name: 'University of California San Diego', shortName: 'UC San Diego', rank: 29, region: 'US', location: 'San Diego, CA', url: 'https://extendedstudies.ucsd.edu/educational-programs/pre-college' },
 ];
+
+const cmuPreCollege2027 = {
+  schoolId: 'carnegie-mellon',
+  status: 'Open',
+  gradeMin: 10,
+  gradeMax: 11,
+  ageMin: 16,
+  deadlines: [
+    { label: 'Early application for students abroad (recommended)', date: '2027-02-01', time: '23:59', zone: 'America/New_York' },
+    { label: 'Standard application', date: '2027-03-01', time: '23:59', zone: 'America/New_York' },
+  ],
+  deadlineNote: 'CMU advises international applicants applying after February 1 to show at least one year of attendance at a U.S. high school and confirm that they will return to a U.S. high school the following year.',
+  applyUrl: 'https://www.cmu.edu/pre-college/admission/index.html',
+  verified: '2026-12-27',
+};
+
+const cmuAgeAndGrade = 'Applicants must be in grade 10 or 11 and at least 16 by June 26, 2027.';
+const cmuLocalCommuters = 'Commuters and their parent or guardian must live within about 30 miles of campus or in Allegheny County.';
+const cmuLimitedInternationalEligibility = 'CMU issues I-20s only for residential Summer Session. International applicants to this program should confirm that their existing U.S. immigration status permits attendance.';
 
 window.US_PROGRAMS = [
   {
@@ -205,17 +224,54 @@ window.US_PROGRAMS = [
     applyUrl: 'https://precollege.dartmouth.edu/apply', verified: '2026-12-25',
   },
   {
-    id: 'cmu-precollege-session', schoolId: 'carnegie-mellon', name: 'Carnegie Mellon Pre-College Summer Session',
-    subjects: ['STEM', 'Engineering', 'Humanities', 'Social Sciences', 'Arts'], formats: ['Residential', 'Commuter'], status: 'Open', international: 'Eligible', gradeMin: 10, gradeMax: 11,
-    eligibility: 'Current grades 10–11 and at least 16 by June 26, 2027. Commuters must live with a parent or guardian near campus. The university recommends applying by February 1 if studying outside the U.S.',
-    summary: 'A six-week experience taking credit-bearing Carnegie Mellon undergraduate courses. The last date listed is the residential move-out day.',
+    ...cmuPreCollege2027,
+    id: 'cmu-precollege-session', name: 'Carnegie Mellon Pre-College Summer Session',
+    subjects: ['STEM', 'Engineering', 'Humanities', 'Social Sciences', 'Arts'], formats: ['Residential', 'Commuter'], international: 'Eligible',
+    eligibility: `${cmuAgeAndGrade} ${cmuLocalCommuters} CMU can issue I-20s for eligible residential students enrolled full time, in person, for at least 18 units.`,
+    summary: 'Take Carnegie Mellon undergraduate courses for credit over six weeks. Residential students take two courses. August 7 is residential move-out day.',
     sessions: [{ label: 'Summer Session', start: '2027-06-26', end: '2027-08-07' }],
-    deadlines: [
-      { label: 'Scholarship or recommended international timeline', date: '2027-02-01', time: '23:59', zone: 'America/New_York' },
-      { label: 'Standard application', date: '2027-03-01', time: '23:59', zone: 'America/New_York' },
-    ],
+    cost: { amount: 15202, currency: 'USD', note: 'Residential, two courses. Commuter rates are $7,668 for one course or $11,704 for two.' },
     sourceUrl: 'https://www.cmu.edu/pre-college/academic-programs/summer-session.html',
-    applyUrl: 'https://www.cmu.edu/pre-college/admission/index.html', verified: '2026-12-25',
+  },
+  {
+    ...cmuPreCollege2027,
+    id: 'cmu-hci', name: 'Human-Computer Interaction',
+    subjects: ['STEM', 'Arts', 'Social Sciences'], formats: ['Residential', 'Commuter'], international: 'Limited',
+    eligibility: `${cmuAgeAndGrade} A B average (3.0 out of 4.0) or higher is required. Beginners in programming and design are welcome. ${cmuLocalCommuters} ${cmuLimitedInternationalEligibility}`,
+    summary: 'A four-week program in user research, interaction design, and prototyping. Teams design and test their own interactive system.',
+    sessions: [{ label: 'Pre-College HCI', start: '2027-06-26', end: '2027-07-24' }],
+    cost: { amount: 10100, currency: 'USD', note: 'Residential rate. The commuter rate is $7,575.' },
+    sourceUrl: 'https://www.cmu.edu/pre-college/academic-programs/hci.html',
+  },
+  {
+    ...cmuPreCollege2027,
+    id: 'cmu-game-academy', name: 'National High School Game Academy',
+    subjects: ['STEM', 'Arts'], formats: ['Residential'], international: 'Limited',
+    eligibility: `${cmuAgeAndGrade} A B average (3.0 out of 4.0) or higher is required. Submit work samples relevant to your chosen track. ${cmuLimitedInternationalEligibility}`,
+    summary: 'A six-week residential program in game development. Students work in teams and can focus on programming, visual art, sound, or a mix of roles.',
+    sessions: [{ label: 'Game Academy', start: '2027-06-26', end: '2027-08-07' }],
+    cost: { amount: 13746, currency: 'USD', note: 'Residential program fee.' },
+    sourceUrl: 'https://www.cmu.edu/pre-college/academic-programs/game-academy.html',
+  },
+  {
+    ...cmuPreCollege2027,
+    id: 'cmu-computational-biology', name: 'Computational Biology',
+    subjects: ['STEM', 'Research'], formats: ['Residential', 'Commuter'], international: 'Limited',
+    eligibility: `${cmuAgeAndGrade} A B average (3.0 out of 4.0) or higher is required. ${cmuLocalCommuters} ${cmuLimitedInternationalEligibility}`,
+    summary: 'A four-week introduction to computational biology. Students combine classroom lab work, programming, and data analysis to investigate biological questions.',
+    sessions: [{ label: 'Computational Biology', start: '2027-06-26', end: '2027-07-24' }],
+    cost: { amount: 11126, currency: 'USD', note: 'Residential rate. The commuter rate is $8,322.' },
+    sourceUrl: 'https://www.cmu.edu/pre-college/academic-programs/computational-biology.html',
+  },
+  {
+    ...cmuPreCollege2027,
+    id: 'cmu-civil-environmental-engineering', name: 'Civil and Environmental Engineering',
+    subjects: ['Engineering', 'STEM'], formats: ['Residential', 'Commuter'], international: 'Limited',
+    eligibility: `${cmuAgeAndGrade} ${cmuLocalCommuters} ${cmuLimitedInternationalEligibility}`,
+    summary: 'Explore infrastructure, sustainability, and engineering design through labs, site visits, and a team project.',
+    sessions: [{ label: 'Civil and Environmental Engineering', start: '2027-06-26', end: '2027-07-24' }],
+    cost: { amount: 9975, currency: 'USD', note: 'Residential rate. The commuter rate is $7,481.' },
+    sourceUrl: 'https://www.cmu.edu/pre-college/academic-programs/cee.html',
   },
   {
     id: 'cornell-summer-policy', schoolId: 'cornell', name: 'Cornell DC Summer Policy Institute',
