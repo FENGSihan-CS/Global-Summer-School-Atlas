@@ -20,6 +20,8 @@ Then visit `http://localhost:8000/`. The site runs without a backend or package 
 
 Application files and other personal information belong in the university application portal. Copy the site files from this directory when publishing.
 
+The footer shows a shared page view total on the [published Atlas](https://fengsihan-cs.github.io/Global-Summer-School-Atlas/). Opening or refreshing the site adds one view through [Abacus](https://v2.jasoncameron.dev/abacus/). Local previews and navigation between sections within the same page leave the total unchanged.
+
 ## Update the catalog
 
 Edit `data/us.js` for U.S. university records and most U.S. programs. Edit `data/uk.js` for UK G5 universities and programs. Edit `data/asia-columbia.js` for Hong Kong university records and Hong Kong and Columbia University programs. Program IDs must be unique and each `schoolId` must identify a university in the directory.

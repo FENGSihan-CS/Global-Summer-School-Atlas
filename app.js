@@ -73,6 +73,27 @@
     if (element) element.textContent = value;
   }
 
+  async function countPageView() {
+    const counter = get("page-view-counter");
+    counter.hidden = false;
+    setText("page-view-total", "…");
+    try {
+      const response = await fetch("https://abacus.jasoncameron.dev/hit/fengsihan-cs.github.io/global-summer-school-atlas", {
+        cache: "no-store",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        keepalive: true,
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) throw new Error("Page view counter request failed");
+      const { value } = await response.json();
+      if (!Number.isSafeInteger(value) || value < 1) throw new Error("Invalid page view total");
+      setText("page-view-total", value.toLocaleString("en-US"));
+    } catch {
+      setText("page-view-total", "Unavailable");
+    }
+  }
+
   function optionValue(id) {
     const value = get(id)?.value || "";
     return value === "all" ? "" : value;
@@ -703,4 +724,8 @@
   setText("stat-open", programs.filter((program) => programStatus(program, new Date()) === "Open").length);
   renderSaved();
   readRoute(false);
+
+  if (location.origin === "https://fengsihan-cs.github.io" && location.pathname.startsWith("/Global-Summer-School-Atlas/")) {
+    window.addEventListener("pageshow", countPageView);
+  }
 })();

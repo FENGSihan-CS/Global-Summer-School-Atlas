@@ -550,6 +550,8 @@ h1, h2, h3, p { margin: 0; }
 .footer-brand { font-size: 17px; }
 .footer-brand .brand-mark { width: 27px; height: 27px; border-radius: 7px; transform: scale(.92); }
 .footer-inner p, .footer-link { color: var(--muted); font-size: 12px; }
+.page-view-counter { display: inline-flex; align-items: baseline; gap: 6px; }
+.page-view-counter strong { color: var(--ink); font-variant-numeric: tabular-nums; }
 .footer-link { margin-left: auto; text-underline-offset: 3px; }
 .footer-link:hover { color: var(--accent-dark); }
 
